@@ -1,0 +1,908 @@
+/* ==========================================================================
+   1. ПЕРЕМЕННЫЕ И БАЗОВАЯ ПАЛИТРА (ТЕМА EUGENESAGAZ)
+   ========================================================================== */
+:root {
+  --bg-body: #0b0d11;
+  --bg-surface: #14171f;
+  --bg-surface-hover: #1b202b;
+  --bg-glass: rgba(20, 23, 31, 0.85);
+  
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --accent-main: #ff4500;       /* Фирменный огненно-оранжевый */
+  --accent-red: #e11d48;        /* Хоррор-красный */
+  --accent-gradient: linear-gradient(135deg, #ff4500 0%, #e11d48 100%);
+  --accent-glow: 0 0 25px rgba(255, 69, 0, 0.35);
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-accent: rgba(255, 69, 0, 0.5);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* ==========================================================================
+   2. СБРОС И ОБЩИЕ НАСТРОЙКИ СТРАНИЦЫ
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-body);
+  background-image: 
+    radial-gradient(circle at 15% 10%, rgba(255, 69, 0, 0.07) 0%, transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(225, 29, 72, 0.06) 0%, transparent 40%);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* Красивый скроллбар */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-body);
+}
+::-webkit-scrollbar-thumb {
+  background: #272c38;
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-main);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ==========================================================================
+   3. ШАПКА САЙТА И ЗАГОЛОВКИ
+   ========================================================================== */
+header {
+  position: relative;
+  padding: 70px 24px;
+  text-align: center;
+  border-bottom: 1px solid var(--border-subtle);
+  background: linear-gradient(180deg, rgba(255, 69, 0, 0.08) 0%, transparent 100%);
+}
+
+header h1 {
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+header h1 span {
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+
+header p {
+  max-width: 650px;
+  margin: 0 auto;
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+}
+
+h2 {
+  font-size: 1.9rem;
+  font-weight: 800;
+  margin: 56px 0 28px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+h2::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 32px;
+  background: var(--accent-gradient);
+  border-radius: 4px;
+  box-shadow: var(--accent-glow);
+}
+
+h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   4. ИДЕАЛЬНАЯ СЕТКА ДЛЯ ТРЁХ ВИДЕОРОЛИКОВ (КЛАСС .video-grid)
+   ========================================================================== */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin: 32px 0;
+}
+
+.video-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+}
+
+.video-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--border-accent);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6), var(--accent-glow);
+}
+
+/* Идеальное соотношение сторон 16:9 для iframe / video */
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%; /* Формат 16:9 */
+  background: #000;
+  overflow: hidden;
+}
+
+.video-wrapper iframe,
+.video-wrapper video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-info {
+  padding: 20px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.video-tag {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #fff;
+  background: var(--accent-gradient);
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.video-info h3 {
+  font-size: 1.15rem;
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+.video-info p {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   5. МНОГО СТИЛЕЙ СПИСКОВ (НУМЕРОВАННЫЕ И МАРКИРОВАННЫЕ)
+   ========================================================================== */
+
+/* --- 5.1. Базовый аккуратный маркированный список --- */
+ul {
+  list-style: none;
+  margin: 16px 0;
+}
+
+ul li {
+  position: relative;
+  padding-left: 26px;
+  margin-bottom: 12px;
+  color: var(--text-secondary);
+}
+
+ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-main);
+  box-shadow: 0 0 10px var(--accent-main);
+}
+
+/* --- 5.2. Неоновый список-карточки (класс .list-cards) --- */
+ul.list-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+ul.list-cards li {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 18px 20px 18px 46px;
+  margin-bottom: 0;
+  color: var(--text-primary);
+  transition: var(--transition);
+}
+
+ul.list-cards li:hover {
+  background: var(--bg-surface-hover);
+  border-color: var(--accent-main);
+  transform: translateX(4px);
+}
+
+ul.list-cards li::before {
+  content: "⚡";
+  top: 17px;
+  left: 16px;
+  width: auto;
+  height: auto;
+  background: none;
+  box-shadow: none;
+  font-size: 1.1rem;
+}
+
+/* --- 5.3. Чек-лист / Список особенностей (класс .list-check) --- */
+ul.list-check li {
+  padding-left: 34px;
+}
+
+ul.list-check li::before {
+  content: "✓";
+  top: 0;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: rgba(255, 69, 0, 0.15);
+  border: 1px solid var(--accent-main);
+  color: var(--accent-main);
+  font-size: 0.85rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: none;
+}
+
+/* --- 5.4. Стильный нумерованный список со счётчиком (класс .list-numbered) --- */
+ol.list-numbered {
+  list-style: none;
+  counter-reset: sagaz-counter;
+  margin: 20px 0;
+}
+
+ol.list-numbered li {
+  counter-increment: sagaz-counter;
+  position: relative;
+  padding: 16px 20px 16px 64px;
+  margin-bottom: 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  transition: var(--transition);
+}
+
+ol.list-numbered li:hover {
+  border-color: var(--border-accent);
+  background: var(--bg-surface-hover);
+}
+
+ol.list-numbered li::before {
+  content: counter(sagaz-counter, decimal-leading-zero);
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  background: var(--accent-gradient);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.9rem;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--accent-glow);
+}
+
+/* --- 5.5. Нумерованный список-хронология / таймлайн (класс .list-timeline) --- */
+ol.list-timeline {
+  list-style: none;
+  counter-reset: timeline-counter;
+  position: relative;
+  padding-left: 36px;
+  margin: 24px 0;
+}
+
+ol.list-timeline::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--accent-main), var(--accent-red), transparent);
+}
+
+ol.list-timeline li {
+  counter-increment: timeline-counter;
+  position: relative;
+  margin-bottom: 24px;
+  padding: 16px 20px;
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+}
+
+ol.list-timeline li::before {
+  content: counter(timeline-counter);
+  position: absolute;
+  left: -35px;
+  top: 16px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--bg-body);
+  border: 2px solid var(--accent-main);
+  color: var(--accent-main);
+  font-weight: 800;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--accent-glow);
+}
+
+/* --- 5.6. Горизонтальный список-теги / рубрики (класс .list-tags) --- */
+ul.list-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+ul.list-tags li {
+  padding: 8px 16px;
+  margin: 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+ul.list-tags li::before {
+  display: none;
+}
+
+ul.list-tags li:hover {
+  background: var(--accent-gradient);
+  border-color: transparent;
+  transform: translateY(-2px);
+  box-shadow: var(--accent-glow);
+}
+
+/* ==========================================================================
+   6. КАРТОЧКИ, КНОПКИ, ТАБЛИЦЫ И ПОДВАЛ
+   ========================================================================== */
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  margin-bottom: 24px;
+  transition: var(--transition);
+}
+
+.card:hover {
+  border-color: var(--border-accent);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 26px;
+  background: var(--accent-gradient);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+box-shadow: var(--accent-glow);
+transition: var(--transition);
+}
+.btn:hover {
+transform: translateY(-3px) scale(1.02);
+filter: brightness(1.1);
+}
+footer {
+margin-top: 80px;
+padding: 40px 24px;
+text-align: center;
+border-top: 1px solid var(--border-subtle);
+color: var(--text-muted);
+font-size: 0.9rem;
+}
+
+/* Сдвигаем ВСЁ содержимое страницы (текст, видео, карточки, списки) чуть ближе к центру */
+body > *:not(header):not(footer) {
+  margin-left: 8%;
+  margin-right: 8%;
+}
+
+.vidio:hover {
+scale: 1.05;
+box-shadow: 0 8px 16px rgba(255, 69, 0, 0.5);
+}
+
+.vidio {
+  transition: 300ms;
+  
+}
+
+.vidos {
+  display: flex;
+  justify-content: space-evenly;
+}
+
+.foto {
+  display: flex;
+  justify-content: space-evenly;
+}
+
+body {
+    position: relative;
+    background-color: #0b1120; /* Глубокий ночной фон */
+    color: #f8fafc;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+body::before,
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+body {
+    position: relative;
+    background-color: #0b1120;
+    color: #f8fafc;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ==========================================
+   ПЛАВНЫЙ ФОНОВЫЙ СНЕГОПАД
+   ========================================== */
+body::before,
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Ближний слой: крупные мягкие снежинки с лёгким свечением */
+body::before {
+    background-image: 
+        radial-gradient(4px 4px at 12% 18%, rgba(255, 255, 255, 0.9) 30%, rgba(255, 255, 255, 0) 100%),
+        radial-gradient(5px 5px at 28% 55%, rgba(255, 255, 255, 0.85) 25%, rgba(255, 255, 255, 0) 100%),
+        radial-gradient(3.5px 3.5px at 46% 12%, rgba(224, 242, 254, 0.9) 30%, rgba(255, 255, 255, 0) 100%),
+        radial-gradient(4.5px 4.5px at 68% 76%, rgba(255, 255, 255, 0.85) 30%, rgba(255, 255, 255, 0) 100%),
+        radial-gradient(3.5px 3.5px at 84% 34%, rgba(255, 255, 255, 0.8) 30%, rgba(255, 255, 255, 0) 100%),
+        radial-gradient(4px 4px at 18% 82%, rgba(224, 242, 254, 0.85) 30%, rgba(255, 255, 255, 0) 100%),
+        radial-gradient(5px 5px at 92% 88%, rgba(255, 255, 255, 0.9) 25%, rgba(255, 255, 255, 0) 100%),
+        radial-gradient(3px 3px at 56% 42%, rgba(255, 255, 255, 0.75) 30%, rgba(255, 255, 255, 0) 100%);
+    background-size: 600px 600px;
+    animation: snowSmoothFront 18s linear infinite;
+}
+
+/* Дальний слой: мелкая снежная пыль для объёма */
+body::after {
+    background-image: 
+        radial-gradient(2.5px 2.5px at 15% 45%, rgba(255, 255, 255, 0.55) 40%, transparent 100%),
+        radial-gradient(2px 2px at 38% 22%, rgba(255, 255, 255, 0.45) 40%, transparent 100%),
+        radial-gradient(2.5px 2.5px at 62% 68%, rgba(186, 230, 253, 0.5) 40%, transparent 100%),
+        radial-gradient(2px 2px at 82% 52%, rgba(255, 255, 255, 0.45) 40%, transparent 100%),
+        radial-gradient(2.5px 2.5px at 24% 14%, rgba(255, 255, 255, 0.4) 40%, transparent 100%),
+        radial-gradient(2px 2px at 52% 90%, rgba(255, 255, 255, 0.5) 40%, transparent 100%),
+        radial-gradient(2px 2px at 74% 18%, rgba(186, 230, 253, 0.45) 40%, transparent 100%),
+        radial-gradient(2.5px 2.5px at 8% 72%, rgba(255, 255, 255, 0.5) 40%, transparent 100%);
+    background-size: 450px 450px;
+    animation: snowSmoothBack 28s linear infinite;
+}
+
+@keyframes snowSmoothFront {
+    0% {
+        background-position: 0px 0px;
+    }
+    50% {
+        background-position: 35px 300px;
+    }
+    100% {
+        background-position: 0px 600px;
+    }
+}
+
+@keyframes snowSmoothBack {
+    0% {
+        background-position: 0px 0px;
+    }
+    50% {
+        background-position: -30px 225px;
+    }
+    100% {
+        background-position: 0px 450px;
+    }
+}
+
+/* ==========================================
+   ПОСТЕПЕННОЕ НАКОПЛЕНИЕ СНЕГА НА ВСЕХ 3 ВИДЕО
+   ========================================== */
+.vidos {
+    position: relative;
+}
+
+.vidos::before,
+.vidos::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+    z-index: 10;
+    opacity: 0;
+    transform: scaleY(0.1);
+    transform-origin: bottom center;
+}
+
+/* Слой 1: Базовый пушистый снежный покров на всех трёх карточках */
+.vidos::before {
+    top: -20px;
+    height: 22px;
+    background-image: 
+        radial-gradient(ellipse 14% 70% at 16% 100%, #f8fafc 65%, rgba(224, 242, 254, 0.85) 88%, transparent 100%),
+        radial-gradient(ellipse 14% 75% at 50% 100%, #f8fafc 65%, rgba(224, 242, 254, 0.85) 88%, transparent 100%),
+        radial-gradient(ellipse 14% 70% at 84% 100%, #f8fafc 65%, rgba(224, 242, 254, 0.85) 88%, transparent 100%);
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+    animation: slowSnowAccumulate 25s cubic-bezier(0.22, 1, 0.36, 1) 5s forwards;
+}
+
+/* Слой 2: Верхние объёмные шапки сугробов */
+.vidos::after {
+    top: -26px;
+    height: 26px;
+    background-image: 
+        radial-gradient(ellipse 9% 65% at 12% 100%, #ffffff 60%, rgba(219, 234, 254, 0.7) 90%, transparent 100%),
+        radial-gradient(ellipse 8% 55% at 21% 100%, #ffffff 60%, rgba(219, 234, 254, 0.7) 90%, transparent 100%),
+        radial-gradient(ellipse 10% 70% at 47% 100%, #ffffff 60%, rgba(219, 234, 254, 0.7) 90%, transparent 100%),
+        radial-gradient(ellipse 8% 55% at 55% 100%, #ffffff 60%, rgba(219, 234, 254, 0.7) 90%, transparent 100%),
+        radial-gradient(ellipse 9% 60% at 80% 100%, #ffffff 60%, rgba(219, 234, 254, 0.7) 90%, transparent 100%),
+        radial-gradient(ellipse 9% 68% at 88% 100%, #ffffff 60%, rgba(219, 234, 254, 0.7) 90%, transparent 100%);
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.35));
+    animation: slowSnowTop 30s cubic-bezier(0.22, 1, 0.36, 1) 10s forwards;
+}
+
+@keyframes slowSnowAccumulate {
+    0% {
+        opacity: 0;
+        transform: scaleY(0.1);
+    }
+    30% {
+        opacity: 0.65;
+        transform: scaleY(0.45);
+    }
+    100% {
+        opacity: 0.96;
+        transform: scaleY(1);
+    }
+}
+
+@keyframes slowSnowTop {
+    0% {
+        opacity: 0;
+        transform: scaleY(0.05);
+    }
+    40% {
+        opacity: 0.5;
+        transform: scaleY(0.4);
+    }
+    100% {
+        opacity: 0.92;
+        transform: scaleY(1);
+    }
+}
+
+/* Адаптация для мобильных экранов */
+@media (max-width: 768px) {
+    .vidos::before {
+        background-image: radial-gradient(ellipse 45% 75% at 50% 100%, #f8fafc 65%, rgba(224, 242, 254, 0.85) 88%, transparent 100%);
+    }
+    .vidos::after {
+        background-image: 
+            radial-gradient(ellipse 30% 65% at 40% 100%, #ffffff 60%, transparent 100%),
+            radial-gradient(ellipse 28% 60% at 62% 100%, #ffffff 60%, transparent 100%);
+    }
+}
+
+
+#YouTube {
+  scroll-margin-top: 80px;
+}
+
+/* ==========================================
+   НАКОПЛЕНИЕ И РАССЫПАНИЕ СНЕГА ПО ID ВИДЕО (1, 2, 3)
+   ========================================== */
+.vidos {
+    position: relative;
+}
+
+/* Расширяем невидимую зону наведения каждого видео вверх,
+   чтобы снег рассыпался при наведении прямо на сугроб */
+.vidio {
+    box-sizing: content-box;
+    border-top: 24px solid transparent;
+    margin-top: -24px;
+}
+
+.vidos::before,
+.vidos::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Слой 1: Накопление сугробов на всех трёх видео */
+.vidos::before {
+    top: -24px;
+    height: 28px;
+    opacity: 0;
+    transform: scaleY(0.1);
+    transform-origin: bottom center;
+    background-image: 
+        /* Видео id="1" (левое) */
+        radial-gradient(ellipse 9% 65% at 12% 100%, #ffffff 60%, rgba(219, 234, 254, 0.7) 90%, transparent 100%),
+        radial-gradient(ellipse 8% 55% at 21% 100%, #ffffff 60%, rgba(219, 234, 254, 0.7) 90%, transparent 100%),
+        radial-gradient(ellipse 14% 70% at 16% 100%, #f8fafc 65%, rgba(224, 242, 254, 0.85) 88%, transparent 100%),
+        /* Видео id="2" (центральное) */
+        radial-gradient(ellipse 10% 70% at 47% 100%, #ffffff 60%, rgba(219, 234, 254, 0.7) 90%, transparent 100%),
+        radial-gradient(ellipse 8% 55% at 55% 100%, #ffffff 60%, rgba(219, 234, 254, 0.7) 90%, transparent 100%),
+        radial-gradient(ellipse 14% 75% at 50% 100%, #f8fafc 65%, rgba(224, 242, 254, 0.85) 88%, transparent 100%),
+        /* Видео id="3" (правое) */
+        radial-gradient(ellipse 9% 60% at 80% 100%, #ffffff 60%, rgba(219, 234, 254, 0.7) 90%, transparent 100%),
+        radial-gradient(ellipse 9% 68% at 88% 100%, #ffffff 60%, rgba(219, 234, 254, 0.7) 90%, transparent 100%),
+        radial-gradient(ellipse 14% 70% at 84% 100%, #f8fafc 65%, rgba(224, 242, 254, 0.85) 88%, transparent 100%);
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+    animation: slowSnowAccumulate 25s cubic-bezier(0.22, 1, 0.36, 1) 4s forwards;
+}
+
+/* Слой 2: Падающие частицы при рассыпании */
+.vidos::after {
+    top: -18px;
+    height: 95px;
+    opacity: 0;
+}
+
+/* --- НАВЕДЕНИЕ НА ID="1": убираем сугроб слева, оставляя на 2 и 3 --- */
+.vidos:has([id="1"]:hover)::before {
+    background-image: 
+        radial-gradient(ellipse 10% 70% at 47% 100%, #ffffff 60%, rgba(219, 234, 254, 0.7) 90%, transparent 100%),
+        radial-gradient(ellipse 8% 55% at 55% 100%, #ffffff 60%, rgba(219, 234, 254, 0.7) 90%, transparent 100%),
+        radial-gradient(ellipse 14% 75% at 50% 100%, #f8fafc 65%, rgba(224, 242, 254, 0.85) 88%, transparent 100%),
+        radial-gradient(ellipse 9% 60% at 80% 100%, #ffffff 60%, rgba(219, 234, 254, 0.7) 90%, transparent 100%),
+        radial-gradient(ellipse 9% 68% at 88% 100%, #ffffff 60%, rgba(219, 234, 254, 0.7) 90%, transparent 100%),
+        radial-gradient(ellipse 14% 70% at 84% 100%, #f8fafc 65%, rgba(224, 242, 254, 0.85) 88%, transparent 100%);
+}
+
+.vidos:has([id="1"]:hover)::after {
+    background-image: 
+        radial-gradient(4.5px 4.5px at 11% 20%, #ffffff 50%, transparent 100%),
+        radial-gradient(3px 3px at 14% 42%, #e0f2fe 50%, transparent 100%),
+        radial-gradient(5px 5px at 16% 15%, #ffffff 40%, transparent 100%),
+        radial-gradient(3.5px 3.5px at 19% 38%, #bae6fd 50%, transparent 100%),
+        radial-gradient(4px 4px at 22% 24%, #ffffff 50%, transparent 100%),
+        radial-gradient(2.5px 2.5px at 15% 58%, #ffffff 50%, transparent 100%);
+    animation: snowScatterOne 1.15s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* --- НАВЕДЕНИЕ НА ID="2": убираем сугроб по центру, оставляя на 1 и 3 --- */
+.vidos:has([id="2"]:hover)::before {
+    background-image: 
+        radial-gradient(ellipse 9% 65% at 12% 100%, #ffffff 60%, rgba(219, 234, 254, 0.7) 90%, transparent 100%),
+        radial-gradient(ellipse 8% 55% at 21% 100%, #ffffff 60%, rgba(219, 234, 254, 0.7) 90%, transparent 100%),
+        radial-gradient(ellipse 14% 70% at 16% 100%, #f8fafc 65%, rgba(224, 242, 254, 0.85) 88%, transparent 100%),
+        radial-gradient(ellipse 9% 60% at 80% 100%, #ffffff 60%, rgba(219, 234, 254, 0.7) 90%, transparent 100%),
+        radial-gradient(ellipse 9% 68% at 88% 100%, #ffffff 60%, rgba(219, 234, 254, 0.7) 90%, transparent 100%),
+        radial-gradient(ellipse 14% 70% at 84% 100%, #f8fafc 65%, rgba(224, 242, 254, 0.85) 88%, transparent 100%);
+}
+
+.vidos:has([id="2"]:hover)::after {
+    background-image: 
+        radial-gradient(4.5px 4.5px at 45% 20%, #ffffff 50%, transparent 100%),
+        radial-gradient(3px 3px at 48% 45%, #e0f2fe 50%, transparent 100%),
+        radial-gradient(5px 5px at 50% 15%, #ffffff 40%, transparent 100%),
+        radial-gradient(3.5px 3.5px at 53% 38%, #bae6fd 50%, transparent 100%),
+        radial-gradient(4px 4px at 56% 24%, #ffffff 50%, transparent 100%),
+        radial-gradient(2.5px 2.5px at 49% 60%, #ffffff 50%, transparent 100%);
+    animation: snowScatterTwo 1.15s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* --- НАВЕДЕНИЕ НА ID="3": убираем сугроб справа, оставляя на 1 и 2 --- */
+.vidos:has([id="3"]:hover)::before {
+    background-image: 
+        radial-gradient(ellipse 9% 65% at 12% 100%, #ffffff 60%, rgba(219, 234, 254, 0.7) 90%, transparent 100%),
+        radial-gradient(ellipse 8% 55% at 21% 100%, #ffffff 60%, rgba(219, 234, 254, 0.7) 90%, transparent 100%),
+        radial-gradient(ellipse 14% 70% at 16% 100%, #f8fafc 65%, rgba(224, 242, 254, 0.85) 88%, transparent 100%),
+        radial-gradient(ellipse 10% 70% at 47% 100%, #ffffff 60%, rgba(219, 234, 254, 0.7) 90%, transparent 100%),
+        radial-gradient(ellipse 8% 55% at 55% 100%, #ffffff 60%, rgba(219, 234, 254, 0.7) 90%, transparent 100%),
+        radial-gradient(ellipse 14% 75% at 50% 100%, #f8fafc 65%, rgba(224, 242, 254, 0.85) 88%, transparent 100%);
+}
+
+.vidos:has([id="3"]:hover)::after {
+    background-image: 
+        radial-gradient(4.5px 4.5px at 79% 20%, #ffffff 50%, transparent 100%),
+        radial-gradient(3px 3px at 82% 42%, #e0f2fe 50%, transparent 100%),
+        radial-gradient(5px 5px at 84% 15%, #ffffff 40%, transparent 100%),
+        radial-gradient(3.5px 3.5px at 87% 38%, #bae6fd 50%, transparent 100%),
+        radial-gradient(4px 4px at 90% 24%, #ffffff 50%, transparent 100%),
+        radial-gradient(2.5px 2.5px at 83% 58%, #ffffff 50%, transparent 100%);
+    animation: snowScatterThree 1.15s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes snowScatterOne {
+    0%   { opacity: 1; transform: translateY(0); filter: blur(0px); }
+    35%  { opacity: 0.9; transform: translateY(20px); }
+    100% { opacity: 0; transform: translateY(75px); filter: blur(1.5px); }
+}
+
+@keyframes snowScatterTwo {
+    0%   { opacity: 1; transform: translateY(0); filter: blur(0px); }
+    35%  { opacity: 0.9; transform: translateY(20px); }
+    100% { opacity: 0; transform: translateY(75px); filter: blur(1.5px); }
+}
+
+@keyframes snowScatterThree {
+    0%   { opacity: 1; transform: translateY(0); filter: blur(0px); }
+    35%  { opacity: 0.9; transform: translateY(20px); }
+    100% { opacity: 0; transform: translateY(75px); filter: blur(1.5px); }
+}
+
+@keyframes slowSnowAccumulate {
+    0%   { opacity: 0; transform: scaleY(0.1); }
+    30%  { opacity: 0.65; transform: scaleY(0.45); }
+    100% { opacity: 0.96; transform: scaleY(1); }
+}
+
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background-color: #b46701;
+    border: 1px solid #000000;
+    border-radius: 5px;
+    padding: 10px;
+    width: 15%;
+}
+ 
+.menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+ 
+.menu-item {
+    display: flex;
+    align-items: center;
+    position: relative;
+    border-bottom: 1px solid #bbb;
+    padding: 5px;
+}
+ 
+.submenu {
+    width: 180%;
+    list-style: none;
+    position: absolute;
+    top: 0;
+    left: 100%;
+    background-color: #6b3d08;
+    padding: 10px;
+    border: 1px solid #bbb;
+    border-radius: 5px;
+    display: none;
+}
+ 
+.menu-item a {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+    padding: 10px;
+    transition: 0.2s;
+}
+ 
+.menu-item a:hover{
+    color: #ff9900;
+}
+ 
+.menu-item:hover .submenu {
+    display: block;
+}
+
+
+
+div {
+  flex: auto;
+}
+
+#cat {
+  width: 500px;
+}
+
+#GAVNO {
+  text-align: center;
+}
+
+
+.role {
+  display: flex;
+  margin: 40px;
+  justify-content: left;
+  align-items: center;
+  width: 30%;
+  
+}
+
+#ol1 {
+  border: solid 5px #ff0000;
+  padding: 10px 10px 10px 20px;
+  border-radius: 20px;
+  
+}
+
+.silki {
+  display: flex;
+  
+}
